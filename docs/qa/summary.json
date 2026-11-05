@@ -107,6 +107,22 @@
     "static_local_references_checked": 274,
     "lighthouse": "not rerun; browser audit and functional tests passed"
   },
+  "follow_up_requested_projects": {
+    "date": "2026-11-05",
+    "scope": "seven sanitized project case studies and public repository links",
+    "static_pages": 20,
+    "routes_and_themes": 40,
+    "viewport_checks": 320,
+    "overflow_cases": 0,
+    "broken_images": 0,
+    "axe_violations": 0,
+    "runtime_errors": 0,
+    "broken_internal_links": 0,
+    "third_party_runtime_requests": 0,
+    "e2e_tests_passed": 13,
+    "static_local_references_checked": 442,
+    "lighthouse": "not rerun; build, Playwright and browser audit passed"
+  },
   "raw_evidence": [
     "audit-artifacts/baseline/results.json",
     "audit-artifacts/baseline/lighthouse-mobile.json",
