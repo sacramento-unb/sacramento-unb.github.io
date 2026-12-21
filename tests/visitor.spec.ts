@@ -39,6 +39,7 @@ test("professional environmental case studies publish results without implying p
   ]) {
     await page.goto(`/projects/${slug}/`);
     await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    await expect(page.locator(".eyebrow").first()).toContainText("Data systems");
     await expect(page.locator("#results + p")).not.toBeEmpty();
     await expect(page.locator(".case-meta a")).toHaveCount(0);
   }
