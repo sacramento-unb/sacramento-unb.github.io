@@ -71,7 +71,7 @@ test("E: skip link, navigation, theme and filters work with keyboard", async ({ 
   await expect(page.getByLabel("Domain", { exact: true })).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("status")).toContainText("4 projects");
+  await expect(page.getByRole("status")).toContainText("5 projects");
 });
 
 test("combined filters, no results and reset affect visible cards", async ({ page }) => {
