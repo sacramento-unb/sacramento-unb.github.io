@@ -7,7 +7,7 @@ const { project } = Astro.props;
 type Props = { project: Project };
 ---
 <BaseLayout title={`${project.title} — Vitor Sacramento`} description={project.summary}>
-  <article class="shell case-study"><header class="page-head"><a class="text-link" href="/projects/">← All projects</a><p class="eyebrow">Case study / {project.domain} / {project.status}</p><h1>{project.title}</h1><p class="lead">{project.summary}</p><div class="case-meta"><span>Experimental / selected checks completed</span><a href={project.repositoryUrl}>Public repository ↗</a></div></header>
+  <article class="shell case-study"><header class="page-head"><a class="text-link" href="/projects/">← All projects</a><p class="eyebrow">Case study / {project.domain} / {project.status}</p><h1>{project.title}</h1><p class="lead">{project.summary}</p><div class="case-meta"><span>{project.status === "Experimental" ? "Personal project / selected checks completed" : "Professional experience / candidate-described outcomes"}</span>{project.repositoryUrl && <a href={project.repositoryUrl}>Public repository ↗</a>}</div></header>
     <nav class="case-toc" aria-label="Case study sections"><a href="#problem">Problem</a><a href="#architecture">Architecture</a><a href="#results">Results</a><a href="#limits">Limitations</a></nav>
     <section class="section" aria-labelledby="architecture"><h2 id="architecture">Architecture at a glance</h2><p class="lead">{project.architecture}</p><ol class="flow">{project.flow.map(step => <li><strong>{step.label}</strong><p>{step.detail}</p></li>)}</ol><p class="diagram-note">Conceptual flow reconstructed from the public implementation. Runtime and integration limits are described below.</p></section>
     <div class="prose">

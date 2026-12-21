@@ -4,7 +4,24 @@ import { Image } from "astro:assets";
 import territory from "../../assets/territorio-inteligencia.png";
 import portrait from "../../assets/vitor-sacramento.jpg";
 import { projects } from "../../data/projects";
-const summaries = ["Visão computacional para redirecionamento do olhar em fluxos de vídeo no Linux.", "Revisão e renderização não destrutiva de vídeo, com aprovação humana.", "Processamento de áudio e microfone virtual com perfis locais no Linux.", "PWA com estado local e persistência criptografada opcional no navegador."];
+const summaries: Record<string, string> = {
+  geohub: "Integração e validação de dados ambientais em avaliações de propriedades rurais.",
+  "scorez-agroclimatic": "Indicadores agroclimáticos e avaliação de previsões para apoio à decisão agrícola.",
+  "modera-land-use-review": "Avaliação socioambiental de propriedades e revisão rastreável de alertas de desmatamento.",
+  "dsig-environmental-governance": "Proposta de governança de dados ambientais orientada a projetos.",
+  "obs-eye-contact": "Visão computacional para redirecionamento do olhar em fluxos de vídeo no Linux.",
+  "editor-inteligente-video": "Revisão e renderização não destrutiva de vídeo, com aprovação humana.",
+  "yeti-voice": "Processamento de áudio e microfone virtual com perfis locais no Linux.",
+  "cor-contritum": "PWA com estado local e persistência criptografada opcional no navegador.",
+  "dem-drainage": "Análise de drenagem por relevo com delimitação hidrológica e validações geoespaciais.",
+  "mg-international": "Automação de pesquisa e organização local de dados públicos de empresas.",
+  "earth-classifier": "WebGIS experimental para observações recentes, embeddings e classificação controlada.",
+  "epub-editor": "Conversão editorial de PDF para EPUB com revisão estrutural e validação.",
+  "hokuto-master": "Ambiente local de estudo de xadrez com análise determinística e prática espaçada.",
+  orcamento: "Sistema de orçamento pessoal com cenários, categorias e acompanhamento de despesas.",
+  "pdm-visualizer": "Visualização e exploração de dados do plano diretor municipal.",
+  "sleeper-agent": "Experimento de privacidade no navegador para reduzir exposição a rastreamento.",
+};
 ---
 <BaseLayout lang="pt-BR" title="Vitor Sacramento — território, dados e inteligência aplicada" description="Geociências, inteligência geoespacial, engenharia de dados e IA aplicada. Conheça a abordagem de Vitor Sacramento e seus projetos públicos.">
   <div class="shell">
@@ -12,7 +29,7 @@ const summaries = ["Visão computacional para redirecionamento do olhar em fluxo
       <figure class="hero-art"><Image class="hero-art__image" src={territory} widths={[480, 800, 1200]} sizes="(max-width: 600px) 100vw, 50vw" width={1200} format="webp" quality={80} alt="Ilustração abstrata da marca: curvas de território convergem para uma grade de dados. Não representa dados geográficos reais." loading="eager" fetchpriority="high" /><figcaption class="hero-art__signature"><img src="/brand/simbolo-negativo.svg" width="64" height="64" alt="" /><span>Coordenadas de síntese<br />Ciência / território / inteligência</span></figcaption></figure>
     </section>
     <section class="section"><p class="section-label">01 / Trajetória e abordagem</p><div class="split-copy"><h2>O mundo físico e o digital fazem parte do mesmo problema.</h2><div><p class="lead">Sou geólogo formado pela Universidade de Brasília. Minha atuação conecta inteligência geoespacial, arquitetura e governança de dados, modelagem, software e comunicação técnica.</p><p>O trabalho começa com perguntas bem formuladas e termina com métodos e sistemas que outras pessoas conseguem compreender, avaliar e usar.</p><a class="text-link" href="/expertise/" lang="en">Especialidades (em inglês) →</a></div></div></section>
-    <section class="section" id="projetos"><p class="section-label">02 / Projetos selecionados</p><h2>Ideias colocadas em código.</h2><p class="lead">Experimentos pessoais com arquitetura, verificações realizadas e limitações explícitas. Os estudos de caso completos estão em inglês.</p><div class="work-list">{projects.map((project, index) => <a class="work-row" href={`/projects/${project.slug}/`}><span class="work-row__number">0{index + 1}</span><span class="work-row__title"><strong>{project.title}</strong><small>{summaries[index]}</small></span><span class="work-row__meta">Experimental<br />Estudo em inglês</span><span aria-hidden="true">→</span></a>)}</div></section>
+    <section class="section" id="projetos"><p class="section-label">02 / Projetos selecionados</p><h2>Experiência aplicada e sistemas em construção.</h2><p class="lead">Projetos profissionais e pessoais em dados ambientais, análise agroclimática, inteligência geoespacial e software. Os estudos de caso completos estão em inglês.</p><div class="work-list">{projects.map((project, index) => <a class="work-row" href={`/projects/${project.slug}/`}><span class="work-row__number">{String(index + 1).padStart(2, "0")}</span><span class="work-row__title"><strong>{project.title}</strong><small>{summaries[project.slug]}</small></span><span class="work-row__meta">{project.status === "Professional experience" ? "Experiência profissional" : "Experimental"}<br />Estudo em inglês</span><span aria-hidden="true">→</span></a>)}</div></section>
     <section class="section"><p class="section-label">03 / Método</p><h2>Rigor, clareza e responsabilidade.</h2><div class="principles"><article><h3>Compreender o contexto</h3><p>Formular a pergunta, reconhecer escalas e identificar as restrições que orientam a solução.</p></article><article><h3>Tornar o método visível</h3><p>Conectar modelos e software a documentação legível e evidências que possam ser verificadas.</p></article><article><h3>Comunicar os limites</h3><p>Explicitar incertezas, fronteiras da validação e aquilo que ainda precisa ser testado.</p></article></div></section>
     <section class="home-contact"><p class="eyebrow">Tem um problema real para discutir?</p><h2>Comece pela <em>pergunta.</em></h2><p>GitHub é o canal público disponível para conhecer o código e entrar em contato.</p><a class="button" href="https://github.com/sacramento-unb">Perfil no GitHub ↗</a></section>
   </div>

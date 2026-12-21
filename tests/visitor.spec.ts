@@ -6,7 +6,7 @@ test("A: positioning leads to the project selection", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("applied intelligence");
   await page.getByRole("link", { name: "Explore projects", exact: true }).click();
   await expect(page).toHaveURL(/\/projects\/$/);
-  await expect(page.locator(".project-card")).toHaveCount(12);
+  await expect(page.locator(".project-card")).toHaveCount(16);
   await expect(page.locator('.site-header a[aria-current="page"]')).toHaveText("Projects");
 });
 
@@ -28,6 +28,20 @@ test("C: technical visitor opens an architecture and its evidence", async ({ pag
   await expect(page.locator("#results + p")).toContainText("Five unit tests passed");
   await expect(page.locator("#limits + p")).toContainText("hardware");
   await expect(page.locator(".case-meta a")).toHaveAttribute("href", "https://github.com/sacramento-unb/obs-eye-contact");
+});
+
+test("professional environmental case studies publish results without implying public repositories", async ({ page }) => {
+  for (const [slug, title] of [
+    ["geohub", "GeoHub"],
+    ["scorez-agroclimatic", "Scorez agroclimatic analytics"],
+    ["modera-land-use-review", "Modera land-use review"],
+    ["dsig-environmental-governance", "DSIG environmental data governance"],
+  ]) {
+    await page.goto(`/projects/${slug}/`);
+    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    await expect(page.locator("#results + p")).not.toBeEmpty();
+    await expect(page.locator(".case-meta a")).toHaveCount(0);
+  }
 });
 
 test("D: contact remains reachable at the narrowest mobile width", async ({ page }) => {
@@ -57,13 +71,13 @@ test("E: skip link, navigation, theme and filters work with keyboard", async ({ 
   await expect(page.getByLabel("Domain", { exact: true })).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("status")).toContainText("3 projects");
+  await expect(page.getByRole("status")).toContainText("4 projects");
 });
 
 test("combined filters, no results and reset affect visible cards", async ({ page }) => {
   await page.goto("/projects/");
   await page.getByLabel("Technology", { exact: true }).selectOption("Python");
-  await expect(page.locator(".project-card:visible")).toHaveCount(9);
+  await expect(page.locator(".project-card:visible")).toHaveCount(11);
   await page.getByLabel("Domain", { exact: true }).selectOption("ai");
   await expect(page.locator(".project-card:visible")).toHaveCount(2);
   await page.getByLabel("Technology", { exact: true }).selectOption("Rust");
@@ -71,7 +85,7 @@ test("combined filters, no results and reset affect visible cards", async ({ pag
   await expect(page.locator("#no-projects")).toBeVisible();
   await page.getByLabel("Domain", { exact: true }).selectOption("all");
   await page.getByLabel("Technology", { exact: true }).selectOption("all");
-  await expect(page.locator(".project-card:visible")).toHaveCount(12);
+  await expect(page.locator(".project-card:visible")).toHaveCount(16);
 });
 
 test("theme persists, and storage restrictions do not break interaction", async ({ page }) => {
@@ -96,7 +110,7 @@ test("without JavaScript the whole catalogue and navigation remain available", a
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4322/projects/");
-  await expect(page.locator(".project-card:visible")).toHaveCount(12);
+  await expect(page.locator(".project-card:visible")).toHaveCount(16);
   await expect(page.locator("[data-filter-controls]")).toBeHidden();
   await expect(page.locator(".theme-toggle")).toBeHidden();
   await page.locator(".site-header").getByRole("link", { name: "Contact", exact: true }).click();
@@ -108,7 +122,7 @@ test("Portuguese introduction provides real content and honest English destinati
   await page.goto("/pt-br/");
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   await page.getByRole("link", { name: "Conhecer os projetos" }).click();
-  await expect(page.locator("#projetos .work-row")).toHaveCount(12);
+  await expect(page.locator("#projetos .work-row")).toHaveCount(16);
   await expect(page.locator("#projetos")).toContainText("estudos de caso completos estão em inglês");
 });
 

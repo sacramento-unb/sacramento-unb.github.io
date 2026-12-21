@@ -6,8 +6,8 @@ export type Project = {
   summary: string;
   domain: ProjectDomain;
   technologies: string[];
-  repositoryUrl: string;
-  status: "Experimental";
+  repositoryUrl: string | null;
+  status: "Experimental" | "Professional experience";
   context: string;
   problem: string;
   role: string;
@@ -22,9 +22,113 @@ export type Project = {
   approvedForPublication: true;
 };
 
-// Explicit publication allowlist. Every entry is backed by a local audit report
-// and the owner's publication approval; the site never discovers repositories.
+// Explicit publication allowlist. Professional case studies use candidate-provided
+// CV evidence and omit proprietary artifacts; the site never discovers repositories.
 export const projects: Project[] = [
+  {
+    slug: "geohub",
+    title: "GeoHub",
+    summary: "An environmental data platform for integrating and validating farm-level records and geospatial evidence.",
+    domain: "geospatial",
+    technologies: ["Python", "SQL", "PostgreSQL", "PostGIS", "Amazon Redshift", "CAR", "Remote sensing"],
+    repositoryUrl: null,
+    status: "Professional experience",
+    context: "Agricultural property assessments combine CAR records with land-cover, deforestation, protected-area and environmental-restriction data.",
+    problem: "Different formats, spatial references and update cycles make it difficult to keep property assessments consistent and traceable.",
+    role: "Data Lead / Data Scientist / Sustainability Specialist at Produzindo Certo (2021–2025). Led a multidisciplinary team of 10 and contributed to the development and evolution of GeoHub.",
+    technicalApproach: "Designed data models and repeatable Python and SQL workflows to integrate CAR and environmental datasets. Established spatial processing, validation and property-record versioning rules using PostgreSQL/PostGIS and Amazon Redshift.",
+    architecture: "GeoHub provided a platform to ingest, store, process, validate and report environmental data for agricultural operations. Geospatial rules and versioned property records connected source datasets to assessment outputs.",
+    flow: [
+      { label: "Integrate", detail: "Bring property records together with environmental monitoring and restriction layers." },
+      { label: "Model", detail: "Organize farm-level entities and preserve property record history." },
+      { label: "Validate", detail: "Apply spatial and data-quality rules to the integrated records." },
+      { label: "Report", detail: "Produce traceable environmental assessment outputs for agricultural operations." },
+    ],
+    implementation: "Candidate-reported implementation used Python, SQL, PostgreSQL/PostGIS and Amazon Redshift for repeatable transformations, spatial processing and validation.",
+    challenges: "Source layers vary in geometry, completeness, coverage and update frequency. Public project artifacts and measured quality-improvement figures are not available in this portfolio.",
+    results: "GeoHub was developed and evolved as a platform for environmental-data ingestion, storage, processing, validation and reporting. CAR, deforestation, land-cover, protected-area and restriction datasets were integrated into property-level workflows. Validation and record-versioning rules were established to improve consistency and traceability. No quantified improvement is claimed.",
+    lessons: "Environmental indicators are easier to trust when source versions, spatial checks and assessment lineage remain visible.",
+    verified: true,
+    approvedForPublication: true,
+  },
+  {
+    slug: "scorez-agroclimatic",
+    title: "Scorez agroclimatic analytics",
+    summary: "Agroclimatic indicators and forecast evaluation for agricultural decision support.",
+    domain: "data",
+    technologies: ["Python", "Pandas", "Xarray", "SQL", "ERA5-Land", "FAO-56", "PostgreSQL/PostGIS", "TimesFM"],
+    repositoryUrl: null,
+    status: "Professional experience",
+    context: "Agricultural analysis uses weather time series and crop-related variables to understand water conditions and disease risk across locations and time windows.",
+    problem: "Climate inputs and model forecasts need consistent temporal interpretation, and forecast estimates must remain distinguishable from observed patterns.",
+    role: "Data Scientist on Scorez at DigiFarmz (April 2026–2026). Developed and evaluated agroclimatic indicators for agricultural decision support.",
+    technicalApproach: "Worked with ERA5-Land meteorological series, FAO-56 reference evapotranspiration (ET0), water-balance methods and environmental variables used for water-stress and disease-risk assessment. Evaluated time-series models, including TimesFM, against observed patterns.",
+    architecture: "Climate series and agronomic parameters feed indicator workflows for evapotranspiration, water balance and agricultural risk. Forecast evaluation is documented separately from observed data and includes uncertainty and assumptions.",
+    flow: [
+      { label: "Collect", detail: "Prepare ERA5-Land meteorological time series for an analysis location and period." },
+      { label: "Calculate", detail: "Derive ET0, water-balance and environmental indicators from climate inputs." },
+      { label: "Assess", detail: "Use indicators to characterize water stress, disease risk and agricultural conditions." },
+      { label: "Evaluate", detail: "Compare forecasts with observed patterns and record uncertainty and limitations." },
+    ],
+    implementation: "Analytical work used Python, Pandas, Xarray and SQL. The public portfolio does not expose farm data or proprietary Scorez implementation details.",
+    challenges: "Forecast quality depends on data coverage, analysis windows and agronomic assumptions. No verified model-accuracy score or quantified business impact is available for publication.",
+    results: "Agroclimatic indicators were developed for climate-series analysis, water balance and agricultural risk assessment. Time-series forecast behavior was evaluated against observed patterns, with uncertainty, assumptions and limitations documented. No accuracy score or business-impact figure is claimed.",
+    lessons: "Clear separation of observed measurements, calculated indicators and forecasts helps prevent model estimates from being mistaken for field observations.",
+    verified: true,
+    approvedForPublication: true,
+  },
+  {
+    slug: "modera-land-use-review",
+    title: "Modera land-use review",
+    summary: "Property-level environmental assessment and traceable review of deforestation alerts.",
+    domain: "geospatial",
+    technologies: ["Remote sensing", "Geospatial analysis", "Spatial overlays", "Environmental data quality", "Review workflows"],
+    repositoryUrl: null,
+    status: "Professional experience",
+    context: "Environmental monitoring observations need property context and technical review before they support compliance assessment or reporting.",
+    problem: "Alert observations can be incomplete or ambiguous without spatial context, detection history and a documented review status.",
+    role: "Contributed to Socioenvironmental Extract and Modera at Produzindo Certo, supporting property-level compliance assessment and deforestation-alert review.",
+    technicalApproach: "Connected monitoring sources with spatial overlays, before-and-after imagery, detection history and analyst review statuses. Preserved traceable reporting for property-level assessments.",
+    architecture: "The documented workflow links environmental monitoring observations to property boundaries, technical verification and a recorded analyst decision before reporting.",
+    flow: [
+      { label: "Observe", detail: "Receive deforestation alerts or other land-use monitoring observations." },
+      { label: "Contextualize", detail: "Compare observations with property boundaries and supporting spatial information." },
+      { label: "Review", detail: "Use imagery and review statuses to record analyst verification." },
+      { label: "Report", detail: "Retain detection history and traceable property-level assessment outputs." },
+    ],
+    implementation: "The candidate CV describes detection history, before-and-after imagery, review statuses and traceable reports. No customer-level examples are reproduced.",
+    challenges: "Monitoring observations require interpretation and consistent review. No alert-resolution times, area totals or quantified outcomes were supplied.",
+    results: "The work supported property-level compliance assessments, review statuses and traceable reporting. The available evidence does not establish quantified deforestation outcomes or alert-resolution performance.",
+    lessons: "A monitoring alert becomes more useful when reviewers can inspect its spatial context and understand how the final status was reached.",
+    verified: true,
+    approvedForPublication: true,
+  },
+  {
+    slug: "dsig-environmental-governance",
+    title: "DSIG environmental data governance",
+    summary: "A project-oriented governance proposal for reusable, traceable environmental data.",
+    domain: "data",
+    technologies: ["ArcGIS Enterprise", "Data modeling", "Metadata", "Data lineage", "Quality controls", "PostgreSQL"],
+    repositoryUrl: null,
+    status: "Professional experience",
+    context: "Environmental project data are distributed across geospatial services and datasets with different owners, definitions and quality expectations.",
+    problem: "Teams need shared entities, authoritative sources and documented controls to make information discoverable and consistent across projects.",
+    role: "Geospatial Data and Governance Consultant at Dossel Ambiental (2026). Designed a project-oriented environmental data governance proposal for DSIG.",
+    technicalApproach: "Specified shared entities, authoritative sources, metadata, lineage, data ownership and reusable reference information. Defined validation and reconciliation controls for completeness, consistency, spatial integrity, versioning and exception handling.",
+    architecture: "The proposed model connects project data to shared reference information, GIS services and metadata, with named ownership and validation responsibilities.",
+    flow: [
+      { label: "Define", detail: "Identify shared entities, authoritative sources and data owners." },
+      { label: "Describe", detail: "Document definitions, metadata and lineage across project datasets." },
+      { label: "Validate", detail: "Specify completeness, consistency, spatial-integrity and reconciliation rules." },
+      { label: "Govern", detail: "Retain versions and route exceptions through documented ownership." },
+    ],
+    implementation: "The documented output is an architecture and governance proposal with validation and reconciliation controls. It is not presented as a completed production rollout.",
+    challenges: "The available materials describe a proposal and implementation direction. They do not confirm that migration, pilot or governance rollout was completed.",
+    results: "A project-oriented governance proposal specified shared entities, authoritative sources, metadata, lineage, ownership, reusable reference information and quality/reconciliation controls. Deployment outcomes are not claimed.",
+    lessons: "Governance designs are more actionable when ownership, validation criteria, lineage and exception handling are defined alongside the data model.",
+    verified: true,
+    approvedForPublication: true,
+  },
   {
     slug: "obs-eye-contact",
     title: "OBS Eye Contact",

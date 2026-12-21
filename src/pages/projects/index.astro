@@ -5,9 +5,9 @@ const domains = [...new Set(projects.map(project => project.domain))];
 const technologies = [...new Set(projects.flatMap(project => project.technologies))].sort();
 const domainLabels: Record<ProjectDomain, string> = { ai: "Applied AI", data: "Data systems", geospatial: "Geospatial intelligence", software: "Software engineering" };
 ---
-<BaseLayout title="Projects — Vitor Sacramento" description="Five public experiments in geospatial pipelines, computer vision, media workflows, Linux audio and browser privacy, with architecture, tested behavior and known limitations.">
+<BaseLayout title="Projects — Vitor Sacramento" description="Professional and personal case studies in environmental data, agroclimatic analysis, geospatial workflows and software systems, with methods, outcomes and known limitations.">
   <div class="shell project-index">
-    <header class="page-head"><p class="eyebrow">Selected work / {projects.length.toString().padStart(2, "0")} case studies</p><h1>From a question to a working system.</h1><p class="lead">Personal experiments in geospatial pipelines, vision, media, audio and browser privacy. Explore the problem, architecture and verified checks behind each one.</p></header>
+    <header class="page-head"><p class="eyebrow">Selected work / {projects.length.toString().padStart(2, "0")} case studies</p><h1>From a question to a working system.</h1><p class="lead">Professional and personal work across environmental data, agroclimatic analysis, geospatial intelligence and software. Explore the context, methods, outcomes and limits behind each project.</p></header>
     <div class="filters" data-filter-controls hidden>
       <div class="filter-field"><label for="domain-filter">Domain</label><select id="domain-filter"><option value="all">All domains</option>{domains.map(domain => <option value={domain}>{domainLabels[domain]}</option>)}</select></div>
       <div class="filter-field"><label for="technology-filter">Technology</label><select id="technology-filter"><option value="all">All technologies</option>{technologies.map(technology => <option value={technology}>{technology}</option>)}</select></div>
